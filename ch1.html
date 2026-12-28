@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter Title — Enstars TL</title>
+
+  <!-- 1. Loads Google Material Icons for the bottom toolbar -->
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- 2. Loads your local Mashiro bundle -->
+  <script src="mashiro.js"></script>
+
+  <!-- 3. Chapter Accent Color + Optional Custom Character Overrides -->
+  <style>
+    :root {
+      --storyColor: #a62639;
+      --storyColor-rgb: 166, 38, 57;
+      --storyColor-h: 351;
+      --storyColor-s: 63%;
+      --storyColor-l: 40%;
+    }
+
+    [character="Shu"] {
+      --color: #a62639;
+      --hue: 351;
+      --name: "Shu";
+      /* --icon: url("images/shu.png"); */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dialogue Line 1 -->
+  <div class="msr-unit" character="Shu">
+    <div class="msr-icon">
+      <div class="msr-icon__wrapper">
+        <div class="msr-icon__base"></div>
+      </div>
+    </div>
+    <div class="msr-name"></div>
+    <div class="msr-line">
+      <p>Kagehira, make sure the stage preparations are complete before rehearsal begins.</p>
+    </div>
+  </div>
+
+  <!-- Dialogue Line 2 -->
+  <div class="msr-unit" character="Mika">
+    <div class="msr-icon">
+      <div class="msr-icon__wrapper">
+        <div class="msr-icon__base"></div>
+      </div>
+    </div>
+    <div class="msr-name"></div>
+    <div class="msr-line">
+      <p>Nnah! Don't worry, Oshi-san, I already checked every single ribbon!</p>
+    </div>
+  </div>
+
+  <!-- Bottom Reading Toolbar (Dark/Light Mode, Text Size, Chapter Links) -->
+  <div class="toolbar-wrapper">
+    <div class="slider-container">
+      <input type="range" min="1" max="5" value="3" class="slider">
+    </div>
+    <div class="toolbar">
+      <div class="toolbar__section">
+        <a href="#">
+          <span data-tippy-content="Previous Chapter" class="material-icons-round msr-fn-toolbar">arrow_back</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a id="colorFill" class="msr-fn-toolbar" data-tippy-content="Mode Toggle">
+          <span class="material-icons-round"><span id="dark-toggle">dark_mode</span><span id="light-toggle" style="display:none">light_mode</span></span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a href="index.html">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Index">star</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a id="sliderDrop">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Text Size">format_size</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a href="#">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Next Chapter">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
