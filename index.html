@@ -3,218 +3,347 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Title — Valkyrie Fan Event</title>
+  <title>Spring's Outcry*Five-Petal Myosotis✿ — Valkyrie Fan Event</title>
 
   <!-- Loads Mashiro so you can reuse its character icons & dark mode -->
   <script src="mashiro.js"></script>
 
   <style>
     :root {
-      --storyColor: #a62639;
-      --storyColor-rgb: 166, 38, 57;
-      --storyColor-h: 351;
-      --storyColor-s: 63%;
-      --storyColor-l: 40%;
+      --storyColor: #7b52ab;
+      --storyColor-rgb: 123, 82, 171;
+      --storyColor-h: 268;
+      --storyColor-s: 36%;
+      --storyColor-l: 50%;
     }
 
     body {
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 16px 16px 60px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
     }
 
-    /* Banner Image */
+    /* --- 1. PURPLE FORGET-ME-NOT VELVET HERO BANNER --- */
+    .vk-hero-banner {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(181, 148, 230, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, #27153d 0%, #4b2d73 52%, #221136 100%);
+      color: #f9f5ff;
+      text-align: center;
+      padding: 46px 20px 40px;
+      margin: -16px -16px 26px -16px;
+      border-bottom: 3px double #d4af37;
+      box-shadow:
+        inset 0 -10px 0 -6px #27153d,
+        inset 0 -11px 0 -6px rgba(216, 191, 248, 0.55),
+        0 4px 14px rgba(34, 17, 54, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vk-hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(216, 191, 248, 0.45);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .vk-ornament {
+      color: #d8bff8;
+      font-size: 0.9rem;
+      letter-spacing: 0.35em;
+      margin-bottom: 10px;
+      display: block;
+      text-shadow: 0 0 8px rgba(181, 148, 230, 0.6);
+    }
+
+    .vk-hero-quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.45;
+      margin: 0 auto 12px;
+      max-width: 540px;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 6px rgba(18, 8, 32, 0.55);
+    }
+
+    .vk-hero-subquote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #f3d999;
+      margin: 0 auto;
+      max-width: 480px;
+    }
+
+    /* Optional Event Banner Image (appears if banner.png is uploaded) */
     .event-banner {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid var(--storyColor);
-      background-color: #2b141a;
+      border-radius: 12px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(34, 17, 54, 0.2);
       display: block;
+      margin: 0 auto 22px;
+    }
+
+    /* --- 2. EVENT TITLE & METADATA --- */
+    .vk-title-block {
+      text-align: center;
       margin-bottom: 20px;
     }
 
-    /* Event Title & Metadata */
-    .event-header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(166, 38, 57, 0.3);
-    }
-
-    .event-tag {
+    .vk-event-tag {
       display: inline-block;
-      background-color: var(--storyColor);
-      color: #fff;
-      font-size: 0.75rem;
+      background: linear-gradient(135deg, #4b2d73, #6d44a3);
+      color: #f9f5ff;
+      border: 1px solid #d4af37;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .event-title {
-      margin: 4px 0 8px;
+    .vk-chapter-title {
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 1.6rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      letter-spacing: 0.01em;
     }
 
-    .event-meta {
-      font-size: 0.85rem;
-      opacity: 0.75;
+    .vk-meta {
+      font-size: 0.82rem;
+      opacity: 0.8;
+      line-height: 1.6;
     }
 
-    /* Section Headings */
-    h2 {
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--storyColor);
-      margin: 28px 0 12px;
-      border-left: 4px solid var(--storyColor);
-      padding-left: 10px;
+    .vk-meta span {
+      border-bottom: 1px dashed #8e6bbf;
+      padding-bottom: 1px;
     }
 
-    /* Synopsis Box */
-    .synopsis-box {
-      background: rgba(166, 38, 57, 0.06);
-      border: 1px solid rgba(166, 38, 57, 0.2);
+    /* --- 3. CENTERED SYNOPSIS --- */
+    .vk-synopsis {
+      text-align: center;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      padding: 0 8px;
+    }
+
+    /* --- 4. STITCHED INFO CARDS (CHARACTERS & CREDITS) --- */
+    .vk-card {
+      border: 1.5px dashed rgba(142, 107, 191, 0.55);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: rgba(142, 107, 191, 0.06);
+      box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.08);
+    }
+
+    .vk-card-label {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7b52ab;
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .vk-mini-cast {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .vk-mini-cast .msr-icon {
+      --msr-icon-size: 46px;
+    }
+
+    .vk-credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .vk-credits-grid .vk-card {
+      margin-bottom: 0;
+      padding: 12px;
+    }
+
+    .vk-credit-value {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      opacity: 0.88;
+    }
+
+    .vk-credit-accent {
+      color: #8e5ec7;
+      font-weight: 600;
+    }
+
+    /* --- 5. STITCHED FORGET-ME-NOT DIVIDER --- */
+    .vk-petal-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 24px;
+      color: #9b72cf;
       font-size: 0.95rem;
     }
 
-    /* Featured Characters Row (uses Mashiro's built-in character icons) */
-    .cast-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .vk-petal-divider::before,
+    .vk-petal-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1.5px dashed rgba(142, 107, 191, 0.5);
     }
 
-    .cast-member {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 68px;
+    /* --- 6. STITCHED CHAPTER LIST --- */
+    .vk-section-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7b52ab;
+      margin: 0 0 14px;
       text-align: center;
     }
 
-    .cast-member .msr-name {
-      margin-top: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    /* Chapter List */
     .chapter-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .chapter-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 16px;
+      padding: 14px 18px;
       border-radius: 12px;
       text-decoration: none;
       color: inherit;
-      background: rgba(166, 38, 57, 0.06);
-      border: 1px solid rgba(166, 38, 57, 0.25);
+      background: rgba(142, 107, 191, 0.06);
+      border: 1.5px dashed rgba(142, 107, 191, 0.55);
+      box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.08);
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .chapter-card:hover {
-      border-color: var(--storyColor);
-      transform: translateY(-1px);
+      border-color: #d4af37;
+      transform: translateY(-2px);
     }
 
     .chapter-num {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--storyColor);
+      color: #7b52ab;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
       display: block;
+      margin-bottom: 2px;
     }
 
     .chapter-name {
+      font-family: Georgia, "Times New Roman", serif;
       font-weight: 600;
       font-size: 1rem;
     }
 
     .chapter-arrow {
-      color: var(--storyColor);
+      color: #9b72cf;
       font-weight: bold;
+      font-size: 1.1rem;
     }
 
     /* Footer */
     footer {
-      margin-top: 40px;
+      margin-top: 42px;
       text-align: center;
       font-size: 0.8rem;
-      opacity: 0.7;
+      opacity: 0.72;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Banner Image (Upload banner.png to your repo to replace placeholder) -->
-  <img src="banner.png" alt="Event Banner" class="event-banner" onerror="this.style.display='none'">
-
-  <!-- 2. Header & Event Info -->
-  <header class="event-header">
-    <span class="event-tag">Valkyrie Fan-Made Event</span>
-    <h1 class="event-title">Spring's Outcry*Five-Petal Myosotis✿</h1>
-    <div class="event-meta">Written by Haruka ✿ • ? Chapters • Status: Ongoing</div>
+  <!-- 1. Purple Forget-Me-Not Velvet Quote Banner -->
+  <header class="vk-hero-banner">
+    <span class="vk-ornament">✿ ✦ ✿</span>
+    <p class="vk-hero-quote">Even when the old measures have ceased to play...</p>
+    <p class="vk-hero-subquote">...let us engrave a new score, an endless melody</p>
   </header>
 
-  <!-- 3. Synopsis -->
-  <section>
-    <h2>Synopsis</h2>
-    <div class="synopsis-box">
-       Mika is unsure of what to do when Shu lets him orchestrate an event. During a walk to clear his mind, he comes across a ripped up doll. Just as he was about to bring it home, a girl suddenly ran over and claimed the doll as her “trash”. That girl, and that doll, turns out to be…
+  <!-- Optional Banner Picture (Upload banner.png anytime to show it here) -->
+  <img src="banner.png" alt="Event Banner" class="event-banner" onerror="this.style.display='none'">
+
+  <!-- 2. Event Title & Tags -->
+  <div class="vk-title-block">
+    <span class="vk-event-tag">Valkyrie Fan-Made Event</span>
+    <h1 class="vk-chapter-title">Spring's Outcry*Five-Petal Myosotis✿</h1>
+    <div class="vk-meta">
+      📅 2026-12-28 &nbsp;|&nbsp; 📂 <span>Valkyrie</span>, <span>Shu</span>, <span>Mika</span>
     </div>
-  </section>
+  </div>
 
-  <!-- 4. Featured Characters (Uses Mashiro's built-in icons automatically!) -->
-  <section>
-    <h2>Featured Characters</h2>
-    <div class="cast-grid">
-      <div class="cast-member" character="Shu">
-        <div class="msr-icon">
-          <div class="msr-icon__wrapper">
-            <div class="msr-icon__base"></div>
-          </div>
-        </div>
-        <div class="msr-name"></div>
-      </div>
+  <!-- 3. Centered Synopsis -->
+  <p class="vk-synopsis">
+    Mika is unsure of what to do when Shu lets him orchestrate an event. During a walk to clear his mind, he comes across a ripped up doll. Just as he was about to bring it home, a girl suddenly ran over and claimed the doll as her “trash”. That girl, and that doll, turns out to be…
+  </p>
 
-      <div class="cast-member" character="Mika">
-        <div class="msr-icon">
-          <div class="msr-icon__wrapper">
-            <div class="msr-icon__base"></div>
-          </div>
-        </div>
-        <div class="msr-name"></div>
-      </div>
+  <!-- 4. Stitched Characters Card -->
+  <div class="vk-card">
+    <div class="vk-card-label">Characters</div>
+    <div class="vk-mini-cast">
+      <div character="Shu"><div class="msr-icon"><div class="msr-icon__wrapper"><div class="msr-icon__base"></div></div></div></div>
+      <div character="Mika"><div class="msr-icon"><div class="msr-icon__wrapper"><div class="msr-icon__base"></div></div></div></div>
     </div>
-  </section>
+  </div>
 
-  <!-- 5. Chapter Index -->
+  <!-- 5. 3-Column Stitched Credits Grid -->
+  <div class="vk-credits-grid">
+    <div class="vk-card">
+      <div class="vk-card-label">Writer</div>
+      <div class="vk-credit-value vk-credit-accent">Haruka ✿</div>
+    </div>
+    <div class="vk-card">
+      <div class="vk-card-label">Chapters</div>
+      <div class="vk-credit-value">? Episodes</div>
+    </div>
+    <div class="vk-card">
+      <div class="vk-card-label">Status</div>
+      <div class="vk-credit-value">Ongoing</div>
+    </div>
+  </div>
+
+  <!-- Stitched Petal Divider -->
+  <div class="vk-petal-divider">✿ ❖ ✿</div>
+
+  <!-- 6. Stitched Chapter Index -->
   <section>
-    <h2>Chapters</h2>
+    <h2 class="vk-section-heading">✿ Chapters ✿</h2>
     <div class="chapter-list">
       <a href="ch1.html" class="chapter-card">
         <div>
           <span class="chapter-num">Episode 1</span>
           <span class="chapter-name">Prologue — Blooming Fate</span>
         </div>
-        <span class="chapter-arrow">→</span>
+        <span class="chapter-arrow">✿ →</span>
       </a>
 
       <a href="ch2.html" class="chapter-card">
@@ -222,12 +351,12 @@
           <span class="chapter-num">Episode 2</span>
           <span class="chapter-name">Myosotis / First Fall</span>
         </div>
-        <span class="chapter-arrow">→</span>
+        <span class="chapter-arrow">✿ →</span>
       </a>
     </div>
   </section>
 
-  <!-- 6. Credits / Notes -->
+  <!-- 7. Footer -->
   <footer>
     Fan-made story for Ensemble Stars!! • Styled with Mashiro
   </footer>
