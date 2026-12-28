@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter Title — Enstars TL</title>
+  <title>Event Title — Valkyrie Fan Event</title>
 
-  <!-- 1. Loads Google Material Icons for the bottom toolbar -->
-  <link href="https://googleapis.com" rel="stylesheet">
-
-  <!-- 2. Loads your local Mashiro bundle -->
+  <!-- Loads Mashiro so you can reuse its character icons & dark mode -->
   <script src="mashiro.js"></script>
 
-  <!-- 3. Chapter Accent Color + Optional Custom Character Overrides -->
   <style>
     :root {
       --storyColor: #a62639;
@@ -21,75 +17,220 @@
       --storyColor-l: 40%;
     }
 
-    [character="Shu"] {
-      --color: #a62639;
-      --hue: 351;
-      --name: "Shu";
-      /* --icon: url("images/shu.png"); */
+    body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Banner Image */
+    .event-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--storyColor);
+      background-color: #2b141a;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    /* Event Title & Metadata */
+    .event-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(166, 38, 57, 0.3);
+    }
+
+    .event-tag {
+      display: inline-block;
+      background-color: var(--storyColor);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .event-title {
+      margin: 4px 0 8px;
+      font-size: 1.6rem;
+    }
+
+    .event-meta {
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--storyColor);
+      margin: 28px 0 12px;
+      border-left: 4px solid var(--storyColor);
+      padding-left: 10px;
+    }
+
+    /* Synopsis Box */
+    .synopsis-box {
+      background: rgba(166, 38, 57, 0.06);
+      border: 1px solid rgba(166, 38, 57, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Featured Characters Row (uses Mashiro's built-in character icons) */
+    .cast-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cast-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      text-align: center;
+    }
+
+    .cast-member .msr-name {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Chapter List */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chapter-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(166, 38, 57, 0.06);
+      border: 1px solid rgba(166, 38, 57, 0.25);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chapter-card:hover {
+      border-color: var(--storyColor);
+      transform: translateY(-1px);
+    }
+
+    .chapter-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--storyColor);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .chapter-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .chapter-arrow {
+      color: var(--storyColor);
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.7;
     }
   </style>
 </head>
 <body>
 
-  <!-- Dialogue Line 1 -->
-  <div class="msr-unit" character="Shu">
-    <div class="msr-icon">
-      <div class="msr-icon__wrapper">
-        <div class="msr-icon__base"></div>
-      </div>
-    </div>
-    <div class="msr-name"></div>
-    <div class="msr-line">
-      <p>Kagehira, make sure the stage preparations are complete before rehearsal begins.</p>
-    </div>
-  </div>
+  <!-- 1. Banner Image (Upload banner.png to your repo to replace placeholder) -->
+  <img src="banner.png" alt="Event Banner" class="event-banner" onerror="this.style.display='none'">
 
-  <!-- Dialogue Line 2 -->
-  <div class="msr-unit" character="Mika">
-    <div class="msr-icon">
-      <div class="msr-icon__wrapper">
-        <div class="msr-icon__base"></div>
-      </div>
-    </div>
-    <div class="msr-name"></div>
-    <div class="msr-line">
-      <p>Nnah! Don't worry, Oshi-san, I already checked every single ribbon!</p>
-    </div>
-  </div>
+  <!-- 2. Header & Event Info -->
+  <header class="event-header">
+    <span class="event-tag">Valkyrie Fan Event</span>
+    <h1 class="event-title">Five-Petal Myosotis</h1>
+    <div class="event-meta">Written by Harukahanadesu • 2 Chapters • Status: Ongoing</div>
+  </header>
 
-  <!-- Bottom Reading Toolbar (Dark/Light Mode, Text Size, Chapter Links) -->
-  <div class="toolbar-wrapper">
-    <div class="slider-container">
-      <input type="range" min="1" max="5" value="3" class="slider">
+  <!-- 3. Synopsis -->
+  <section>
+    <h2>Synopsis</h2>
+    <div class="synopsis-box">
+      Write your story summary here. Describe the setting, premise, and what Shu and Mika are preparing for in this Valkyrie event story.
     </div>
-    <div class="toolbar">
-      <div class="toolbar__section">
-        <a href="#">
-          <span data-tippy-content="Previous Chapter" class="material-icons-round msr-fn-toolbar">arrow_back</span>
-        </a>
+  </section>
+
+  <!-- 4. Featured Characters (Uses Mashiro's built-in icons automatically!) -->
+  <section>
+    <h2>Featured Characters</h2>
+    <div class="cast-grid">
+      <div class="cast-member" character="Shu">
+        <div class="msr-icon">
+          <div class="msr-icon__wrapper">
+            <div class="msr-icon__base"></div>
+          </div>
+        </div>
+        <div class="msr-name"></div>
       </div>
-      <div class="toolbar__section">
-        <a id="colorFill" class="msr-fn-toolbar" data-tippy-content="Mode Toggle">
-          <span class="material-icons-round"><span id="dark-toggle">dark_mode</span><span id="light-toggle" style="display:none">light_mode</span></span>
-        </a>
-      </div>
-      <div class="toolbar__section">
-        <a href="index.html">
-          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Index">star</span>
-        </a>
-      </div>
-      <div class="toolbar__section">
-        <a id="sliderDrop">
-          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Text Size">format_size</span>
-        </a>
-      </div>
-      <div class="toolbar__section">
-        <a href="#">
-          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Next Chapter">arrow_forward</span>
-        </a>
+
+      <div class="cast-member" character="Mika">
+        <div class="msr-icon">
+          <div class="msr-icon__wrapper">
+            <div class="msr-icon__base"></div>
+          </div>
+        </div>
+        <div class="msr-name"></div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- 5. Chapter Index -->
+  <section>
+    <h2>Chapters</h2>
+    <div class="chapter-list">
+      <a href="ch1.html" class="chapter-card">
+        <div>
+          <span class="chapter-num">Episode 1</span>
+          <span class="chapter-name">Prologue — Chapter Title</span>
+        </div>
+        <span class="chapter-arrow">→</span>
+      </a>
+
+      <a href="ch2.html" class="chapter-card">
+        <div>
+          <span class="chapter-num">Episode 2</span>
+          <span class="chapter-name">Chapter Title Here</span>
+        </div>
+        <span class="chapter-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Credits / Notes -->
+  <footer>
+    Fan-made story inspired by Ensemble Stars!! • Styled with Mashiro
+  </footer>
 
 </body>
 </html>
