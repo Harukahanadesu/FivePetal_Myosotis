@@ -3,80 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enstars Fan Translations</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f4f8;
-      color: #222;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 15px;
-    }
-    .dialogue-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: #fff;
-      padding: 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      border-left: 5px solid #8c2d40; /* Default accent color */
-    }
-    /* Character accent colors */
-    .shu { border-left-color: #a62639; }
-    .mika { border-left-color: #2b7a78; }
+  <title>Chapter Title — Enstars TL</title>
 
-    .char-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      background-color: #e0e0e0;
-      flex-shrink: 0;
+  <!-- 1. Loads Google Material Icons for the bottom toolbar -->
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- 2. Loads your local Mashiro bundle -->
+  <script src="mashiro.js"></script>
+
+  <!-- 3. Chapter Accent Color + Optional Custom Character Overrides -->
+  <style>
+    :root {
+      --storyColor: #a62639;
+      --storyColor-rgb: 166, 38, 57;
+      --storyColor-h: 351;
+      --storyColor-s: 63%;
+      --storyColor-l: 40%;
     }
-    .char-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-      display: block;
-    }
-    .dialogue-text {
-      margin: 0;
-      line-height: 1.5;
-      font-size: 0.95rem;
+
+    /* Example: Custom character icon & name override (optional if Mashiro already has the character built in) */
+    [character="Shu"] {
+      --color: #a62639;
+      --hue: 351;
+      --name: "Shu";
+      /* --icon: url("images/shu.png"); */
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Story Title — Chapter 1</h1>
-    <p>Translated by [Your Name]</p>
-  </header>
-
-  <!-- Dialogue Block 1 -->
-  <div class="dialogue-row shu">
-    <img src="https://placeholder.com" alt="Shu" class="char-icon">
-    <div>
-      <span class="char-name">Shu</span>
-      <p class="dialogue-text">Kagehira, make sure the stage preparations are complete before rehearsal begins.</p>
+  <!-- Dialogue Line 1 -->
+  <div class="msr-unit" character="Shu">
+    <div class="msr-icon">
+      <div class="msr-icon__wrapper">
+        <div class="msr-icon__base"></div>
+      </div>
+    </div>
+    <div class="msr-name"></div>
+    <div class="msr-line">
+      <p>Kagehira, make sure the stage preparations are complete before rehearsal begins.</p>
     </div>
   </div>
 
-  <!-- Dialogue Block 2 -->
-  <div class="dialogue-row mika">
-    <img src="https://placeholder.com" alt="Mika" class="char-icon">
-    <div>
-      <span class="char-name">Mika</span>
-      <p class="dialogue-text">Nnah! Don't worry, Oshi-san, I already checked every single ribbon!</p>
+  <!-- Dialogue Line 2 -->
+  <div class="msr-unit" character="Mika">
+    <div class="msr-icon">
+      <div class="msr-icon__wrapper">
+        <div class="msr-icon__base"></div>
+      </div>
+    </div>
+    <div class="msr-name"></div>
+    <div class="msr-line">
+      <p>Nnah! Don't worry, Oshi-san, I already checked every single ribbon!</p>
+    </div>
+  </div>
+
+  <!-- Bottom Reading Toolbar (Dark/Light Mode, Text Size, Chapter Links) -->
+  <div class="toolbar-wrapper">
+    <div class="slider-container">
+      <input type="range" min="1" max="5" value="3" class="slider">
+    </div>
+    <div class="toolbar">
+      <div class="toolbar__section">
+        <a href="#">
+          <span data-tippy-content="Previous Chapter" class="material-icons-round msr-fn-toolbar">arrow_back</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a id="colorFill" class="msr-fn-toolbar" data-tippy-content="Mode Toggle">
+          <span class="material-icons-round"><span id="dark-toggle">dark_mode</span><span id="light-toggle" style="display:none">light_mode</span></span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a href="index.html">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Index">star</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a id="sliderDrop">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Text Size">format_size</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a href="#">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Next Chapter">arrow_forward</span>
+        </a>
+      </div>
     </div>
   </div>
 
