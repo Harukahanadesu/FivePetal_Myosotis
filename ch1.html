@@ -380,17 +380,30 @@
     </div>
   </div>
 
-    <!-- Syncs full-page dark background with Mashiro's Dark Mode toggle -->
+  <!-- Syncs full-page dark background with Mashiro's Dark Mode (even after refresh) -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const toggleBtn = document.getElementById("colorFill");
+
       const syncDarkBg = () => {
         const darkIcon = document.getElementById("dark-toggle");
-        const isDark = darkIcon && darkIcon.style.display === "none";
-        document.body.classList.toggle("vk-dark-mode", !isDark);
+        const isDark =
+          document.documentElement.classList.contains("dark") ||
+          document.body.classList.contains("dark") ||
+          (darkIcon && darkIcon.style.display === "none") ||
+          localStorage.getItem("colorFill") === "true" ||
+          localStorage.getItem("darkMode") === "true";
+
+        document.body.classList.toggle("vk-dark-mode", Boolean(isDark));
       };
+
+      // Check immediately and again right after mashiro.js finishes restoring saved theme
+      syncDarkBg();
+      setTimeout(syncDarkBg, 100);
+      setTimeout(syncDarkBg, 350);
+
       if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => setTimeout(syncDarkBg, 10));
+        toggleBtn.addEventListener("click", () => setTimeout(syncDarkBg, 30));
       }
     });
   </script>
