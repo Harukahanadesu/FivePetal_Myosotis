@@ -380,21 +380,17 @@
     </div>
   </div>
 
-  <!-- Syncs full-page dark background with Mashiro's Dark Mode toggle -->
+    <!-- Syncs full-page dark background with Mashiro's Dark Mode toggle -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const toggleBtn = document.getElementById("colorFill");
       const syncDarkBg = () => {
-        const lightIcon = document.getElementById("light-toggle");
-        const isDark =
-          document.documentElement.classList.contains("dark") ||
-          document.body.classList.contains("dark") ||
-          (lightIcon && lightIcon.style.display !== "none");
-        document.body.classList.toggle("vk-dark-mode", isDark);
+        const darkIcon = document.getElementById("dark-toggle");
+        const isDark = darkIcon && darkIcon.style.display === "none";
+        document.body.classList.toggle("vk-dark-mode", !isDark);
       };
-      syncDarkBg();
       if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => setTimeout(syncDarkBg, 30));
+        toggleBtn.addEventListener("click", () => setTimeout(syncDarkBg, 10));
       }
     });
   </script>
