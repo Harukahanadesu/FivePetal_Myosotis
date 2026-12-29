@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spring's Outcry*Five-Petal Myosotis✿ — Valkyrie Fan Event</title>
 
-  <!-- Loads Mashiro so you can reuse its character icons & dark mode -->
+  <!-- Loads Google Material Icons for the Dark/Light Mode button -->
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- Loads Mashiro so you can reuse its character icons -->
   <script src="mashiro.js"></script>
 
   <style>
@@ -15,14 +18,89 @@
       --storyColor-h: 268;
       --storyColor-s: 36%;
       --storyColor-l: 50%;
+
+      --page-bg: #fcfaff;
+      --page-text: #241b30;
+    }
+
+    body.vk-dark-mode {
+      --page-bg: #15101d;
+      --page-text: #ede6f7;
     }
 
     body {
+      background-color: var(--page-bg);
+      color: var(--page-text);
       max-width: 720px;
       margin: 0 auto;
       padding: 16px 16px 60px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* --- TOP-TO-BOTTOM SOFT FADE-IN ANIMATION --- */
+    @keyframes vkFadeDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .vk-hero-banner,
+    .event-banner,
+    .vk-title-block,
+    .vk-synopsis,
+    .vk-card,
+    .vk-credits-grid,
+    .vk-petal-divider,
+    .vk-chapters-section,
+    footer {
+      opacity: 0;
+      animation: vkFadeDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .vk-hero-banner      { animation-delay: 0.05s; }
+    .event-banner        { animation-delay: 0.14s; }
+    .vk-title-block      { animation-delay: 0.22s; }
+    .vk-synopsis         { animation-delay: 0.32s; }
+    .vk-card             { animation-delay: 0.40s; }
+    .vk-credits-grid     { animation-delay: 0.48s; }
+    .vk-petal-divider    { animation-delay: 0.56s; }
+    .vk-chapters-section { animation-delay: 0.64s; }
+    footer               { animation-delay: 0.72s; }
+
+    /* Floating Light/Dark Mode Pill Button on the Banner */
+    .vk-theme-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      background: rgba(21, 16, 29, 0.55);
+      color: #f3d999;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .vk-theme-btn:hover {
+      transform: scale(1.06);
+      background: rgba(75, 45, 115, 0.8);
+    }
+
+    .vk-theme-btn .material-icons-round {
+      font-size: 20px;
     }
 
     /* --- 1. PURPLE FORGET-ME-NOT VELVET HERO BANNER --- */
@@ -33,7 +111,7 @@
         linear-gradient(135deg, #27153d 0%, #4b2d73 52%, #221136 100%);
       color: #f9f5ff;
       text-align: center;
-      padding: 46px 20px 40px;
+      padding: 50px 20px 40px;
       margin: -16px -16px 26px -16px;
       border-bottom: 3px double #d4af37;
       box-shadow:
@@ -82,7 +160,6 @@
       max-width: 480px;
     }
 
-    /* Optional Event Banner Image (appears if banner.png is uploaded) */
     .event-banner {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -94,11 +171,8 @@
       margin: 0 auto 22px;
     }
 
-    /* --- 2. EVENT TITLE & METADATA --- */
-    .vk-title-block {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+        /* --- 2. EVENT TITLE, CARDS, & CHAPTERS --- */
+    .vk-title-block { text-align: center; margin-bottom: 20px; }
 
     .vk-event-tag {
       display: inline-block;
@@ -122,18 +196,9 @@
       letter-spacing: 0.01em;
     }
 
-    .vk-meta {
-      font-size: 0.82rem;
-      opacity: 0.8;
-      line-height: 1.6;
-    }
+    .vk-meta { font-size: 0.82rem; opacity: 0.8; line-height: 1.6; }
+    .vk-meta span { border-bottom: 1px dashed #8e6bbf; padding-bottom: 1px; }
 
-    .vk-meta span {
-      border-bottom: 1px dashed #8e6bbf;
-      padding-bottom: 1px;
-    }
-
-    /* --- 3. CENTERED SYNOPSIS --- */
     .vk-synopsis {
       text-align: center;
       font-size: 0.93rem;
@@ -144,13 +209,12 @@
       padding: 0 8px;
     }
 
-    /* --- 4. STITCHED INFO CARDS (CHARACTERS & CREDITS) --- */
     .vk-card {
       border: 1.5px dashed rgba(142, 107, 191, 0.55);
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
-      background: rgba(142, 107, 191, 0.06);
+      background: rgba(142, 107, 191, 0.08);
       box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.08);
     }
 
@@ -158,20 +222,13 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 0.85rem;
       font-weight: 700;
-      color: #7b52ab;
+      color: #9c72d4;
       margin: 0 0 10px;
       letter-spacing: 0.04em;
     }
 
-    .vk-mini-cast {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .vk-mini-cast .msr-icon {
-      --msr-icon-size: 46px;
-    }
+    .vk-mini-cast { display: flex; flex-wrap: wrap; gap: 10px; }
+    .vk-mini-cast .msr-icon { --msr-icon-size: 46px; }
 
     .vk-credits-grid {
       display: grid;
@@ -180,23 +237,10 @@
       margin-bottom: 26px;
     }
 
-    .vk-credits-grid .vk-card {
-      margin-bottom: 0;
-      padding: 12px;
-    }
+    .vk-credits-grid .vk-card { margin-bottom: 0; padding: 12px; }
+    .vk-credit-value { font-size: 0.85rem; line-height: 1.45; opacity: 0.88; }
+    .vk-credit-accent { color: #a97ee6; font-weight: 600; }
 
-    .vk-credit-value {
-      font-size: 0.85rem;
-      line-height: 1.45;
-      opacity: 0.88;
-    }
-
-    .vk-credit-accent {
-      color: #8e5ec7;
-      font-weight: 600;
-    }
-
-    /* --- 5. STITCHED FORGET-ME-NOT DIVIDER --- */
     .vk-petal-divider {
       display: flex;
       align-items: center;
@@ -213,22 +257,17 @@
       border-top: 1.5px dashed rgba(142, 107, 191, 0.5);
     }
 
-    /* --- 6. STITCHED CHAPTER LIST --- */
     .vk-section-heading {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.05rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #7b52ab;
+      color: #9c72d4;
       margin: 0 0 14px;
       text-align: center;
     }
 
-    .chapter-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .chapter-list { display: flex; flex-direction: column; gap: 12px; }
 
     .chapter-card {
       display: flex;
@@ -238,58 +277,43 @@
       border-radius: 12px;
       text-decoration: none;
       color: inherit;
-      background: rgba(142, 107, 191, 0.06);
+      background: rgba(142, 107, 191, 0.08);
       border: 1.5px dashed rgba(142, 107, 191, 0.55);
       box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.08);
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .chapter-card:hover {
-      border-color: #d4af37;
-      transform: translateY(-2px);
-    }
+    .chapter-card:hover { border-color: #d4af37; transform: translateY(-2px); }
 
     .chapter-num {
       font-size: 0.74rem;
       font-weight: 700;
-      color: #7b52ab;
+      color: #9c72d4;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       display: block;
       margin-bottom: 2px;
     }
 
-    .chapter-name {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 600;
-      font-size: 1rem;
-    }
+    .chapter-name { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1rem; }
+    .chapter-arrow { color: #9b72cf; font-weight: bold; font-size: 1.1rem; }
 
-    .chapter-arrow {
-      color: #9b72cf;
-      font-weight: bold;
-      font-size: 1.1rem;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 42px;
-      text-align: center;
-      font-size: 0.8rem;
-      opacity: 0.72;
-    }
+    footer { margin-top: 42px; text-align: center; font-size: 0.8rem; opacity: 0.72; }
   </style>
 </head>
 <body>
 
   <!-- 1. Purple Forget-Me-Not Velvet Quote Banner -->
   <header class="vk-hero-banner">
+    <button id="indexThemeToggle" class="vk-theme-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
+      <span class="material-icons-round" id="indexThemeIcon">dark_mode</span>
+    </button>
     <span class="vk-ornament">✿ ✦ ✿</span>
     <p class="vk-hero-quote">Even when the old melodies have ceased to play...</p>
     <p class="vk-hero-subquote">...let us engrave a new score, an endless symphony</p>
   </header>
 
-  <!-- Optional Banner Picture (Upload banner.png anytime to show it here) -->
+  <!-- Optional Banner Picture -->
   <img src="banner.png" alt="Event Banner" class="event-banner" onerror="this.style.display='none'">
 
   <!-- 2. Event Title & Tags -->
@@ -335,7 +359,7 @@
   <div class="vk-petal-divider">✿ ❖ ✿</div>
 
   <!-- 6. Stitched Chapter Index -->
-  <section>
+  <section class="vk-chapters-section">
     <h2 class="vk-section-heading">✿ Chapters ✿</h2>
     <div class="chapter-list">
       <a href="ch1.html" class="chapter-card">
@@ -360,6 +384,17 @@
   <footer>
     Fan-made story for Ensemble Stars!! • Styled with Mashiro
   </footer>
+
+  <!-- Light/Dark Mode Toggle Script -->
+  <script>
+    const themeBtn = document.getElementById("indexThemeToggle");
+    const themeIcon = document.getElementById("indexThemeIcon");
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("vk-dark-mode");
+      themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
+    });
+  </script>
 
 </body>
 </html>
