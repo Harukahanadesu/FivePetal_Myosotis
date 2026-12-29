@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spring's Outcry*Five-Petal Myosotis✿ — Valkyrie Fan Event</title>
 
-    <!-- Loads Google Material Icons for the Dark/Light Mode button -->
-  <link href="https://googleapis.com" rel="stylesheet">
-
   <!-- Loads Mashiro so you can reuse its character icons -->
   <script src="mashiro.js"></script>
 
@@ -385,16 +382,15 @@
     Fan-made story for Ensemble Stars!! • Styled with Mashiro
   </footer>
 
-  <!-- Light/Dark Mode Toggle Script -->
-  <script>
-    const themeBtn = document.getElementById("indexThemeToggle");
-    const themeIcon = document.getElementById("indexThemeIcon");
+<script>
+  const themeBtn = document.getElementById("indexThemeToggle");
+  const themeIcon = document.getElementById("indexThemeIcon");
 
-    themeBtn.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("vk-dark-mode");
-      themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
-    });
-  </script>
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("vk-dark-mode");
+    themeIcon.textContent = isDark ? "☀" : "☾";
+  });
+</script>
 
 </body>
 </html>
