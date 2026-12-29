@@ -353,3 +353,51 @@
     </div>
     <div class="toolbar">
       <div class="toolbar__section">
+        <a href="index.html">
+          <span data-tippy-content="Previous Chapter" class="material-icons-round msr-fn-toolbar">arrow_back</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a id="colorFill" class="msr-fn-toolbar" data-tippy-content="Mode Toggle">
+          <span class="material-icons-round"><span id="dark-toggle">dark_mode</span><span id="light-toggle" style="display:none">light_mode</span></span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a href="index.html">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Index">star</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a id="sliderDrop">
+          <span class="material-icons-round msr-fn-toolbar" data-tippy-content="Text Size">format_size</span>
+        </a>
+      </div>
+      <div class="toolbar__section">
+        <a href="ch2.html">
+          <span data-tippy-content="Next Chapter" class="material-icons-round msr-fn-toolbar">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Syncs full-page dark background with Mashiro's Dark Mode toggle -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggleBtn = document.getElementById("colorFill");
+      const syncDarkBg = () => {
+        const lightIcon = document.getElementById("light-toggle");
+        const isDark =
+          document.documentElement.classList.contains("dark") ||
+          document.body.classList.contains("dark") ||
+          (lightIcon && lightIcon.style.display !== "none");
+        document.body.classList.toggle("vk-dark-mode", isDark);
+      };
+      syncDarkBg();
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => setTimeout(syncDarkBg, 30));
+      }
+    });
+  </script>
+
+</body>
+</html>
