@@ -380,33 +380,38 @@
     </div>
   </div>
 
-  <!-- Syncs full-page dark background with Mashiro's Dark Mode (even after refresh) -->
+  <!-- Syncs full-page dark background directly to Mashiro's actual bubble color -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const toggleBtn = document.getElementById("colorFill");
 
       const syncDarkBg = () => {
-        const darkIcon = document.getElementById("dark-toggle");
-        const isDark =
-          document.documentElement.classList.contains("dark") ||
-          document.body.classList.contains("dark") ||
-          (darkIcon && darkIcon.style.display === "none") ||
-          localStorage.getItem("colorFill") === "true" ||
-          localStorage.getItem("darkMode") === "true";
+        const bubble = document.querySelector(".msr-line");
+        if (!bubble) return;
 
-        document.body.classList.toggle("vk-dark-mode", Boolean(isDark));
+        // Read the actual RGB brightness of Mashiro's dialogue bubble
+        const bg = getComputedStyle(bubble).backgroundColor;
+        const rgb = bg.match(/\d+/g);
+        if (rgb && rgb.length >= 3) {
+          const brightness = (Number(rgb[0]) * 299 + Number(rgb[1]) * 587 + Number(rgb[2]) * 114) / 1000;
+          // If bubble brightness is low (< 128), Mashiro is in Dark Mode!
+          document.body.classList.toggle("vk-dark-mode", brightness < 128);
+        }
       };
 
-      // Check immediately and again right after mashiro.js finishes restoring saved theme
+      // Sync right on load, after Mashiro restores saved theme, and on every click
       syncDarkBg();
       setTimeout(syncDarkBg, 100);
       setTimeout(syncDarkBg, 350);
 
       if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => setTimeout(syncDarkBg, 30));
+        toggleBtn.addEventListener("click", () => {
+          setTimeout(syncDarkBg, 20);
+          setTimeout(syncDarkBg, 150);
+        });
       }
     });
   </script>
-
+  
 </body>
 </html>
