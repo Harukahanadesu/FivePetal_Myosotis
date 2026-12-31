@@ -198,12 +198,25 @@
 
     .vk-synopsis {
       text-align: center;
-      font-size: 0.93rem;
-      line-height: 1.7;
-      opacity: 0.9;
-      max-width: 600px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      max-width: 560px;
       margin: 0 auto 24px;
-      padding: 0 8px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background-color: rgba(142, 107, 191, 0.05);
+      border-top: 1px solid rgba(142, 107, 191, 0.2);
+      border-bottom: 1px solid rgba(142, 107, 191, 0.2);
+      color: rgba(36, 27, 48, 0.62);
+    }
+
+    /* Faded text in Dark Mode */
+    html.dark .vk-synopsis,
+    body.dark .vk-synopsis,
+    html[data-theme="dark"] .vk-synopsis,
+    body[data-theme="dark"] .vk-synopsis,
+    body.vk-dark-mode .vk-synopsis {
+      color: rgba(237, 230, 247, 0.58);
     }
 
     .vk-card {
